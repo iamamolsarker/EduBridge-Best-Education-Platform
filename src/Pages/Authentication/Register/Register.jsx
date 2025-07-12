@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
+import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
 
 const Register = () => {
   const {
@@ -97,6 +98,7 @@ const Register = () => {
         </button>
         <p className="text-sm text-gray-500 text-center">Already have an Account? <Link to='/login' className="text-violet-500">Login Here</Link></p>
       </form>
+      <GoogleButton></GoogleButton>
     </div>
   );
 };
