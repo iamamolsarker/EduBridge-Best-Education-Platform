@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
 import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
+import useAuth from "../../../hooks/useAuth";
 
 const Login = () => {
   const {
@@ -10,18 +11,26 @@ const Login = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
+  const { loginUserWithEmail } = useAuth();
 
   const onSubmit = async (data) => {
     console.log(data);
     // TODO: Call backend or Firebase login here
 
-    // Example success alert
-    Swal.fire({
-      title: "Success!",
-      text: "Logged in successfully!",
-      icon: "success",
-      confirmButtonText: "OK",
-    });
+    loginUserWithEmail(data.email, data.password)
+      .then((result) => {
+        console.log(result.user);
+        // Example success alert
+        Swal.fire({
+          title: "Success!",
+          text: "Logged in successfully!",
+          icon: "success",
+          confirmButtonText: "OK",
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   return (
