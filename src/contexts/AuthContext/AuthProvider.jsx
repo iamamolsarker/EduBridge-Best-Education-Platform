@@ -7,6 +7,7 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import { auth } from "../../firebase/firebase.init";
 
@@ -29,6 +30,9 @@ const AuthProvider = ({ children }) => {
     setLoading(true);
     return signInWithPopup(auth, provider);
   };
+  const updateUser = (updatedProfile) =>{
+          return updateProfile(auth.currentUser, updatedProfile)
+      }
   const logOut = () => {
         setLoading(true);
         return signOut(auth)
@@ -52,6 +56,7 @@ const AuthProvider = ({ children }) => {
     createUserWithEmail,
     loginUserWithEmail,
     googleLogin,
+    updateUser,
     logOut,
   };
   return <AuthContext value={authInfo}>{children}</AuthContext>;

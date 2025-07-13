@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
 import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
+import useAuth from "../../../hooks/useAuth";
+import axios from "axios";
 
 const Register = () => {
   const {
@@ -11,20 +13,58 @@ const Register = () => {
     reset,
     formState: { errors },
   } = useForm();
+  const { createUserWithEmail, updateUser } = useAuth();
+  const [profilePic, setProfilePic] = useState("");
 
   const onSubmit = async (data) => {
     console.log(data);
     // TODO: Send data to backend & create user
+    createUserWithEmail(data.email, data.password)
+      .then((result) => {
+        console.log(result.user);
 
-    // Example success alert
-    Swal.fire({
-      title: "Success!",
-      text: "Registration successful!",
-      icon: "success",
-      confirmButtonText: "OK",
-    });
+        //update profile in firebase
+        const updatedProfile = {
+          displayName: data.name,
+          photoURL: profilePic,
+        };
+
+        updateUser(updatedProfile)
+          .then(() => {
+            console.log("profile name and photo updated");
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+          
+        // Example success alert
+        Swal.fire({
+          title: "Success!",
+          text: "Registration successful!",
+          icon: "success",
+          confirmButtonText: "OK",
+        });
+      })
+      .catch((error) => {
+        console.log(error);
+      });
 
     reset();
+  };
+
+  const handleImageUpload = async (e) => {
+    const image = e.target.files[0];
+    console.log(image);
+
+    const formData = new FormData();
+    formData.append("image", image);
+
+    const imagUploadUrl = `https://api.imgbb.com/1/upload?key=${
+      import.meta.env.VITE_image_upload_key
+    }`;
+    const res = await axios.post(imagUploadUrl, formData);
+
+    setProfilePic(res.data.data.url);
   };
   return (
     <div className="max-w-md mx-auto mt-10 bg-white rounded-xl shadow p-8">
@@ -78,17 +118,14 @@ const Register = () => {
         </div>
 
         {/* Photo URL */}
-        {/* <div>
-          <label className="block mb-1 font-medium">Photo URL</label>
+        <div>
+          <label className="block mb-1 font-medium">Upload Photo</label>
           <input
-            type="text"
-            {...register("photo", { required: "Photo URL is required" })}
+            type="file"
+            onChange={handleImageUpload}
             className="w-full px-3 py-2 border rounded"
           />
-          {errors.photo && (
-            <p className="text-red-500 text-sm">{errors.photo.message}</p>
-          )}
-        </div> */}
+        </div>
 
         <button
           type="submit"
@@ -96,7 +133,12 @@ const Register = () => {
         >
           Register
         </button>
-        <p className="text-sm text-gray-500 text-center">Already have an Account? <Link to='/login' className="text-violet-500">Login Here</Link></p>
+        <p className="text-sm text-gray-500 text-center">
+          Already have an Account?{" "}
+          <Link to="/login" className="text-violet-500">
+            Login Here
+          </Link>
+        </p>
       </form>
       <GoogleButton></GoogleButton>
     </div>

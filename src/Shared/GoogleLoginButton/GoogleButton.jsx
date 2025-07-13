@@ -1,10 +1,23 @@
 import React from "react";
+import useAuth from "../../hooks/useAuth";
 
 const GoogleButton = () => {
+
+    const {googleLogin} = useAuth();
+
+    const handleGoogleLogin = () => {
+        googleLogin()
+        .then(result => {
+            console.log(result.user);
+        })
+        .catch(error => {
+            console.log(error);
+        })
+    }
   return (
     <>
     <span className="divider">OR</span>
-      <button className="btn bg-white text-black border-[#e5e5e5] w-full">
+      <button onClick={handleGoogleLogin} className="btn bg-white text-black border-[#e5e5e5] w-full">
         <svg
           aria-label="Google logo"
           width="16"
