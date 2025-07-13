@@ -1,23 +1,51 @@
 import React from "react";
 import useAuth from "../../hooks/useAuth";
+import { useLocation, useNavigate } from "react-router";
+import useAxios from "../../hooks/useAxios";
 
 const GoogleButton = () => {
+  const { googleLogin } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from || "/";
+  const axiosInstance = useAxios();
 
-    const {googleLogin} = useAuth();
+  const handleGoogleLogin = () => {
+    googleLogin()
+      .then(async (result) => {
+        const user = result.user;
 
-    const handleGoogleLogin = () => {
-        googleLogin()
-        .then(result => {
-            console.log(result.user);
-        })
-        .catch(error => {
-            console.log(error);
-        })
-    }
+        const userInfo = {
+          name: user.displayName,
+          email: user.email,
+          role: "student",
+          created_at: new Date().toISOString(),
+        };
+
+        try {
+          await axiosInstance.post("/users", userInfo);
+        } catch (err) {
+          if (err.response?.status === 409) {
+            console.log("User already exists, continue");
+          } else {
+            console.error(err);
+            return; // stop if something else failed
+          }
+        }
+
+        navigate(from);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <>
-    <span className="divider">OR</span>
-      <button onClick={handleGoogleLogin} className="btn bg-white text-black border-[#e5e5e5] w-full">
+      <span className="divider">OR</span>
+      <button
+        onClick={handleGoogleLogin}
+        className="btn bg-white text-black border-[#e5e5e5] w-full"
+      >
         <svg
           aria-label="Google logo"
           width="16"

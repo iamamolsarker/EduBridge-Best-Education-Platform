@@ -1,35 +1,55 @@
-import {
-  createBrowserRouter,
-} from "react-router";
+import { createBrowserRouter } from "react-router";
 import MainLayout from "../Layouts/MainLayout/MainLayout";
 import Home from "../Pages/Home/Home/Home";
 import AuthLayout from "../Layouts/AuthLayout/AuthLayout";
 import Login from "../Pages/Authentication/Login/Login";
 import Register from "../Pages/Authentication/Register/Register";
+import PrivateRoutes from "./PrivateRoutes";
+import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout";
+import Users from "../Pages/Dashboard/Users";
+import DashboardHome from "../Pages/Dashboard/DashboardHome";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
-    children:[
-        {
-            index: true,
-            Component: Home
-        }
-    ]
+    children: [
+      {
+        index: true,
+        Component: Home,
+      },
+    ],
   },
   {
-    path:'/',
+    path: "/",
     Component: AuthLayout,
     children: [
       {
-        path:'login',
-        Component: Login
+        path: "login",
+        Component: Login,
       },
       {
-        path:'register',
-        Component: Register
-      }
-    ]
-  }
+        path: "register",
+        Component: Register,
+      },
+    ],
+  },
+  {
+    path: "/dashboard",
+    element: (
+      <PrivateRoutes>
+        <DashboardLayout></DashboardLayout>
+      </PrivateRoutes>
+    ),
+    children: [
+      {
+        index: true,
+        Component: DashboardHome
+      },
+      {
+        path: "users",
+        Component: Users,
+      },
+    ],
+  },
 ]);

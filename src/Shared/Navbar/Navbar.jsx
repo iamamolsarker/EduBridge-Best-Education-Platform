@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../Logo/Logo";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
+import useAuth from "../../hooks/useAuth";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const { user, logOut } = useAuth() || {}; 
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,16 +15,26 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        console.log("loggedout success");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const links = (
     <>
       <li>
-        <NavLink to='/'>Home</NavLink>
+        <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <NavLink to='/about'>About</NavLink>
+        <NavLink to="/about">About</NavLink>
       </li>
       <li>
-        <NavLink to='/contact'>Contact</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
       </li>
     </>
   );
@@ -42,12 +54,53 @@ const Navbar = () => {
           <Logo />
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-2 space-x-3 ">
-            {links}
-          </ul>
+          <ul className="menu menu-horizontal px-2 space-x-3 ">{links}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          {user ? (
+            <div className="dropdown dropdown-end">
+              <label tabIndex={0} className="">
+                {user?.photoURL ? (
+                  <div className="w-10 rounded-full">
+                    <img
+                      src={user?.photoURL}
+                      alt={user.displayName || "User"}
+                      title={user.displayName}
+                      className="w-10 h-10 object-cover rounded-full border border-white"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-violet-500 text-white flex items-center justify-center text-sm font-semibold uppercase">
+                    {user.displayName?.charAt(0) ||
+                      user.email?.charAt(0) ||
+                      "U"}
+                  </div>
+                )}
+              </label>
+              <ul
+                tabIndex={0}
+                className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
+              >
+                <li>
+                  <Link to="/dashboard">Dashboard</Link>
+                </li>
+                <li>
+                  <Link to="/profile">Profile</Link>
+                </li>
+                <li>
+                  <button onClick={handleLogOut}>Logout</button>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <Link
+              className="bg-linear-to-bl from-violet-500 to-fuchsia-500 text-white px-6 py-2.5 rounded-xl"
+              to="/login"
+            >
+              Login
+            </Link>
+          )}
+
           <div className="dropdown dropdown-bottom dropdown-end">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
               <svg
@@ -69,7 +122,9 @@ const Navbar = () => {
             <ul
               tabIndex={0}
               className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-            >{links}</ul>
+            >
+              {links}
+            </ul>
           </div>
         </div>
       </div>

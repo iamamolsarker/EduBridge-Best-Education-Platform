@@ -1,6 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
 import useAuth from "../../../hooks/useAuth";
@@ -12,6 +12,9 @@ const Login = () => {
     formState: { errors },
   } = useForm();
   const { loginUserWithEmail } = useAuth();
+  const location = useLocation();
+    const navigate = useNavigate();
+    const from = location.state?.from || '/';
 
   const onSubmit = async (data) => {
     console.log(data);
@@ -27,6 +30,7 @@ const Login = () => {
           icon: "success",
           confirmButtonText: "OK",
         });
+        navigate(from)
       })
       .catch((error) => {
         console.log(error);

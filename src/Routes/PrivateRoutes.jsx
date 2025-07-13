@@ -1,6 +1,5 @@
 import React from 'react';
 import useAuth from '../hooks/useAuth';
-import Loading from '../Component/Loading/Loading';
 import { Navigate, useLocation } from 'react-router';
 
 const PrivateRoutes = ({children}) => {
@@ -8,7 +7,7 @@ const PrivateRoutes = ({children}) => {
     const location = useLocation()
 
     if(loading){
-        return <Loading></Loading>
+        return <span className="loading loading-spinner loading-xl"></span>
     }
 
     if(!user){
