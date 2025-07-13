@@ -5,6 +5,7 @@ import Swal from "sweetalert2";
 import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
 import useAuth from "../../../hooks/useAuth";
 import axios from "axios";
+import useAxios from "../../../hooks/useAxios";
 
 const Register = () => {
   const {
@@ -15,13 +16,32 @@ const Register = () => {
   } = useForm();
   const { createUserWithEmail, updateUser } = useAuth();
   const [profilePic, setProfilePic] = useState("");
+  const axiosInstance = useAxios();
 
   const onSubmit = async (data) => {
     console.log(data);
     // TODO: Send data to backend & create user
     createUserWithEmail(data.email, data.password)
-      .then((result) => {
+      .then(async (result) => {
         console.log(result.user);
+
+        //save user in DB
+        const userInfo = {
+          name: data.name,
+          email: data.email,
+          role: "student",
+          created_at: new Date().toISOString(),
+        };
+
+        const userRes = await axiosInstance.post("/users", userInfo);
+        if (userRes.data.insertedId) {
+          Swal.fire({
+            title: "Success!",
+            text: "Registration successful!",
+            icon: "success",
+            confirmButtonText: "OK",
+          });
+        }
 
         //update profile in firebase
         const updatedProfile = {
@@ -36,14 +56,6 @@ const Register = () => {
           .catch((error) => {
             console.log(error);
           });
-          
-        // Example success alert
-        Swal.fire({
-          title: "Success!",
-          text: "Registration successful!",
-          icon: "success",
-          confirmButtonText: "OK",
-        });
       })
       .catch((error) => {
         console.log(error);
@@ -54,7 +66,7 @@ const Register = () => {
 
   const handleImageUpload = async (e) => {
     const image = e.target.files[0];
-    console.log(image);
+    // console.log(image);
 
     const formData = new FormData();
     formData.append("image", image);
