@@ -9,6 +9,7 @@ import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout";
 import Users from "../Pages/Dashboard/Users";
 import DashboardHome from "../Pages/Dashboard/DashboardHome";
 import StudySession from "../Pages/StudySession/StudySession";
+import SessionDetails from "../Pages/Home/SessionDetails/SessionDetails";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
           </PrivateRoutes>
         ),
       },
+      {
+        path: "/study-sessions/:id",
+        element: <PrivateRoutes><SessionDetails></SessionDetails></PrivateRoutes>
+      }
     ],
   },
   {

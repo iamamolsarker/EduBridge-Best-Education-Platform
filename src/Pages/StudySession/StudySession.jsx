@@ -1,6 +1,7 @@
 import React from "react";
 import useAxios from "../../hooks/useAxios";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router";
 
 const StudySession = () => {
   const axiosSecure = useAxios();
@@ -59,9 +60,12 @@ const StudySession = () => {
                 )}
 
                 <div className="card-actions justify-end">
-                  <button className="btn btn-sm bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white">
+                  <Link
+                    to={`/study-sessions/${session._id}`}
+                    className="btn btn-sm bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white"
+                  >
                     Read more
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
