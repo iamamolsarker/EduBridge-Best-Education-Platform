@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, Outlet } from 'react-router';
+import Logo from '../../Shared/Logo/Logo';
 
 const DashboardLayout = () => {
     return (
@@ -25,7 +26,7 @@ const DashboardLayout = () => {
           </svg>
         </label>
       </div>
-      <div className="flex-1 px-2 mx-2">Dashboard</div>
+      <Logo/>
     </div>
 
     {/* Main Page Content */}
@@ -37,10 +38,14 @@ const DashboardLayout = () => {
   {/* Sidebar */}
   <div className="drawer-side">
     <label htmlFor="dashboard-drawer" className="drawer-overlay lg:hidden"></label>
+    
     <ul className="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
       {/* Sidebar content */}
+      <Logo/>
       <li><Link to="/dashboard">Dashboard</Link></li>
       <li><Link to="/dashboard/users">Users</Link></li>
+      <li><Link to="/dashboard/pending-tutors">Pending Tutors</Link></li>
+      <li><Link to="/dashboard/active-tutors">Active Tutors</Link></li>
     </ul>
   </div>
 </div>

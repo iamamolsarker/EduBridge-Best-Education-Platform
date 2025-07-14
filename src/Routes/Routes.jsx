@@ -8,6 +8,7 @@ import PrivateRoutes from "./PrivateRoutes";
 import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout";
 import Users from "../Pages/Dashboard/Users";
 import DashboardHome from "../Pages/Dashboard/DashboardHome";
+import StudySession from "../Pages/StudySession/StudySession";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,14 @@ export const router = createBrowserRouter([
       {
         index: true,
         Component: Home,
+      },
+      {
+        path: "study-sessions",
+        element: (
+          <PrivateRoutes>
+            <StudySession></StudySession>
+          </PrivateRoutes>
+        ),
       },
     ],
   },
@@ -44,7 +53,7 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: DashboardHome
+        Component: DashboardHome,
       },
       {
         path: "users",
