@@ -1,6 +1,7 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxios from "../../../hooks/useAxios";
+import { Link } from "react-router";
 
 const Sessions = () => {
   const axiosSecure = useAxios();
@@ -34,7 +35,7 @@ const Sessions = () => {
             now >= regStart && now <= regEnd ? "ongoing" : "closed";
 
           return (
-            <div key={session._id} className="card bg-base-100 shadow">
+            <div key={session._id} className="card bg-base-100 shadow border border-gray-300">
               <div className="card-body">
                 <h2 className="card-title">{session.title}</h2>
                 <p>{session.description}</p>
@@ -62,9 +63,9 @@ const Sessions = () => {
                 )}
 
                 <div className="card-actions justify-end">
-                  <button className="btn btn-sm bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white">
-                    Read more
-                  </button>
+                  <Link to={`/study-sessions/${session._id}`} className="w-full p-4 bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white text-center font-bold">
+                    View Details
+                  </Link>
                 </div>
               </div>
             </div>

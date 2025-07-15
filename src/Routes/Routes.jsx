@@ -10,6 +10,7 @@ import Users from "../Pages/Dashboard/Users";
 import DashboardHome from "../Pages/Dashboard/DashboardHome";
 import StudySession from "../Pages/StudySession/StudySession";
 import SessionDetails from "../Pages/Home/SessionDetails/SessionDetails";
+import Payment from "../Pages/Payment/Payment";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +32,10 @@ export const router = createBrowserRouter([
       {
         path: "/study-sessions/:id",
         element: <PrivateRoutes><SessionDetails></SessionDetails></PrivateRoutes>
+      },
+      {
+        path:'payment/:id',
+        Component: Payment
       }
     ],
   },

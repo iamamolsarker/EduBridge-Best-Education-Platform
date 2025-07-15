@@ -32,7 +32,7 @@ const StudySession = () => {
             now >= regStart && now <= regEnd ? "ongoing" : "closed";
 
           return (
-            <div key={session._id} className="card bg-base-100 shadow">
+            <div key={session._id} className="card bg-base-100 shadow border border-gray-300">
               <div className="card-body">
                 <h2 className="card-title">{session.title}</h2>
                 <p>{session.description}</p>
@@ -62,9 +62,9 @@ const StudySession = () => {
                 <div className="card-actions justify-end">
                   <Link
                     to={`/study-sessions/${session._id}`}
-                    className="btn btn-sm bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white"
+                    className="w-full p-4 bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white text-center font-bold"
                   >
-                    Read more
+                    View Details
                   </Link>
                 </div>
               </div>
