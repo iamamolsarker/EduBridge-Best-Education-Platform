@@ -28,14 +28,31 @@ const Sessions = () => {
         {sessions.map((session) => {
           // check registration time
           const now = new Date();
-          const regStart = new Date(session.registration_start_date);
-          const regEnd = new Date(session.registration_end_date);
-
-          const status =
-            now >= regStart && now <= regEnd ? "ongoing" : "closed";
+          const regStart = session?.registration_start_date
+            ? new Date(session.registration_start_date)
+            : null;
+          const regEnd = session?.registration_end_date
+            ? new Date(session.registration_end_date)
+            : null;
+          let registrationStatus = "upcoming"; // default
+          if (regStart && regEnd) {
+            if (now < regStart) {
+              registrationStatus = "upcoming";
+            } else if (now >= regStart && now <= regEnd) {
+              registrationStatus = "ongoing";
+            } else if (now > regEnd) {
+              registrationStatus = "closed";
+            }
+          } else {
+            // fallback if dates are missing, consider it closed or ongoing as you prefer
+            registrationStatus = "closed";
+          }
 
           return (
-            <div key={session._id} className="card bg-base-100 shadow border border-gray-300">
+            <div
+              key={session._id}
+              className="card bg-base-100 shadow border border-gray-300"
+            >
               <div className="card-body">
                 <h2 className="card-title">{session.title}</h2>
                 <p>{session.description}</p>
@@ -46,9 +63,13 @@ const Sessions = () => {
 
                 {/* show ongoing/closed badge */}
                 <div className="mt-2">
-                  {status === "ongoing" ? (
+                  {registrationStatus === "ongoing" && (
                     <span className="badge badge-success">Ongoing</span>
-                  ) : (
+                  )}
+                  {registrationStatus === "upcoming" && (
+                    <span className="badge badge-warning">Upcoming</span>
+                  )}
+                  {registrationStatus === "closed" && (
                     <span className="badge badge-error">Closed</span>
                   )}
                 </div>
@@ -63,7 +84,10 @@ const Sessions = () => {
                 )}
 
                 <div className="card-actions justify-end">
-                  <Link to={`/study-sessions/${session._id}`} className="w-full p-4 bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white text-center font-bold">
+                  <Link
+                    to={`/study-sessions/${session._id}`}
+                    className="w-full p-4 bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white text-center font-bold"
+                  >
                     View Details
                   </Link>
                 </div>

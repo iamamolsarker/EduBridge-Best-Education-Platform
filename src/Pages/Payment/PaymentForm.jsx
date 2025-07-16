@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const PaymentForm = () => {
   const stripe = useStripe();
@@ -86,7 +87,12 @@ const PaymentForm = () => {
             booked_at: new Date().toISOString(),
           });
           //sweetalert2
-          console.log("session booked successfully", bookingRes.data);
+          if (bookingRes.data.insertedId) {
+            Swal.fire({
+              title: "You Successfully Booked the session!",
+              icon: "success",
+            });
+          }
         } catch (error) {
           console.log(error);
         }

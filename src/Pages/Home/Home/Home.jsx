@@ -8,7 +8,6 @@ const Home = () => {
         <>
             <Banner/>
             <Sessions/>
-            <FeaturedTutor></FeaturedTutor>
         </>
     );
 };
