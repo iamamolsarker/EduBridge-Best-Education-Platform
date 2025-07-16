@@ -46,9 +46,11 @@ const SessionDetails = () => {
     enabled: !!user?.email,
     queryFn: async () => {
       const res = await axiosInstance.get(`/users/${user.email}`);
+      console.log(res.data);
       return res.data;
     },
   });
+  console.log(userInfo)
 
   // check if the student have already booked a session by session id and student email
   const { data: bookedInfo, isPending: bookingLoading } = useQuery({

@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
@@ -18,8 +18,15 @@ const BeATutor = () => {
     defaultValues: {
       name: user?.displayName || "",
       email: user?.email || "",
+      bio: "",
+      phone: "",
+      address: "",
+      experience: "",
+      expertise: "",
     },
   });
+
+  const queryClient = useQueryClient();
 
   // get tutor application info of a user
 
@@ -32,23 +39,33 @@ const BeATutor = () => {
       return res.data;
     },
   });
-
-  
-
-  const disableForm =
-    applicationInfo?.status === "pending" ||
-    applicationInfo?.status === "approved";
+  // show default value
+  useEffect(() => {
+    if (applicationInfo) {
+      reset({
+        name: applicationInfo.name || user?.displayName || "",
+        email: applicationInfo.email || user?.email || "",
+        bio: applicationInfo.bio || "",
+        phone: applicationInfo.phone || "",
+        address: applicationInfo.address || "",
+        experience: applicationInfo.experience || "",
+        expertise: applicationInfo.expertise || "",
+      });
+    }
+  }, [applicationInfo, user, reset]);
 
   // Mutation to post tutor data
-  const { mutateAsync, isPending } = useMutation({
+  const createMutation = useMutation({
     mutationFn: async (formData) => {
       const res = await axiosSecure.post("/tutor-applications", formData);
       return res.data;
     },
-    onSuccess: (data) => {
-      console.log(data);
+    onSuccess: () => {
+      
       Swal.fire("Submitted!", "Your application is under review.", "success");
       reset();
+
+      queryClient.invalidateQueries(["tutorApplication", user?.email]);
     },
     onError: (error) => {
       console.error(error);
@@ -56,6 +73,27 @@ const BeATutor = () => {
     },
   });
 
+  const updateMutation = useMutation({
+  mutationFn: async ({ id, tutorData }) => {
+    const res = await axiosSecure.patch(`/tutor-applications/${id}`, tutorData);
+    return res.data;
+  },
+  onSuccess: () => {
+    Swal.fire("Updated!", "Your updated application is under review.", "success");
+    queryClient.invalidateQueries(["tutorApplication", user?.email]);
+  },
+  onError: (error) => {
+    console.error(error);
+    Swal.fire("Error", "Something went wrong.", "error");
+  },
+});
+
+  const disableForm =
+    applicationInfo?.status === "pending" ||
+    applicationInfo?.status === "approved";
+  const isEditable =
+    applicationInfo?.status === "rejected" ||
+    applicationInfo?.status === undefined;
 
   const onSubmit = async (data) => {
     const tutorData = {
@@ -63,11 +101,18 @@ const BeATutor = () => {
       role: "student",
       status: "pending",
     };
-    await mutateAsync(tutorData);
+    if (applicationInfo?._id) {
+    // already exists, do PATCH
+    await updateMutation.mutateAsync({ id: applicationInfo._id, tutorData });
+  } else {
+    // new application, do POST
+    await createMutation.mutateAsync(tutorData);
+  }
+    // await mutateAsync(tutorData);
   };
 
-  if(loadingApplication || isPending){
-    return <p>Loading Application ....</p>
+  if (loadingApplication) {
+    return <p>Loading Application ....</p>;
   }
 
   return (
@@ -81,6 +126,7 @@ const BeATutor = () => {
             placeholder="Your full name"
             {...register("name", { required: "Name is required" })}
             className="input input-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.name && (
             <p className="text-red-500 text-sm">{errors.name.message}</p>
@@ -96,6 +142,7 @@ const BeATutor = () => {
             className="input input-bordered w-full"
             type="email"
             readOnly
+            disabled={!isEditable}
           />
           {errors.email && (
             <p className="text-red-500 text-sm">{errors.email.message}</p>
@@ -109,6 +156,7 @@ const BeATutor = () => {
             placeholder="Tell us about yourself"
             {...register("bio", { required: "Bio is required" })}
             className="textarea textarea-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.bio && (
             <p className="text-red-500 text-sm">{errors.bio.message}</p>
@@ -122,6 +170,7 @@ const BeATutor = () => {
             placeholder="e.g., +880123456789"
             {...register("phone", { required: "Phone is required" })}
             className="input input-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.phone && (
             <p className="text-red-500 text-sm">{errors.phone.message}</p>
@@ -135,6 +184,7 @@ const BeATutor = () => {
             placeholder="City, Country"
             {...register("address", { required: "Address is required" })}
             className="input input-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.address && (
             <p className="text-red-500 text-sm">{errors.address.message}</p>
@@ -150,6 +200,7 @@ const BeATutor = () => {
             min="0"
             {...register("experience", { required: "Experience is required" })}
             className="input input-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.experience && (
             <p className="text-red-500 text-sm">{errors.experience.message}</p>
@@ -165,6 +216,7 @@ const BeATutor = () => {
             placeholder="e.g., React, Node.js, MongoDB"
             {...register("expertise", { required: "Expertise is required" })}
             className="input input-bordered w-full"
+            disabled={!isEditable}
           />
           {errors.expertise && (
             <p className="text-red-500 text-sm">{errors.expertise.message}</p>
@@ -173,15 +225,17 @@ const BeATutor = () => {
 
         <button
           type="submit"
-          disabled={isPending || disableForm}
-          className="btn w-full bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white font-semibold"
+          disabled={ disableForm}
+          className={`btn w-full bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white font-semibold ${
+            disableForm ? "opacity-50 cursor-not-allowed" : ""
+          }`}
         >
           {applicationInfo?.status === "pending"
             ? "Application Pending"
             : applicationInfo?.status === "approved"
             ? "Already Approved"
-            : isPending
-            ? "Submitting..."
+            : applicationInfo?.status === "rejected"
+            ? "Application Rejected!, please edit and submit again"
             : "Submit Application"}
         </button>
       </form>
