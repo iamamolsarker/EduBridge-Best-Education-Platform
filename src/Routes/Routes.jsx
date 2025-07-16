@@ -12,6 +12,7 @@ import StudySession from "../Pages/StudySession/StudySession";
 import SessionDetails from "../Pages/Home/SessionDetails/SessionDetails";
 import Payment from "../Pages/Payment/Payment";
 import BeATutor from "../Pages/Be A Tutor/BeATutor";
+import PendingTutors from "../Pages/PendingTutors/PendingTutors";
 
 export const router = createBrowserRouter([
   {
@@ -74,6 +75,10 @@ export const router = createBrowserRouter([
         path: "users",
         Component: Users,
       },
+      {
+        path: "pending-tutors",
+        Component: PendingTutors
+      }
     ],
   },
 ]);

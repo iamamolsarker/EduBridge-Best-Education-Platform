@@ -43,7 +43,7 @@ const DashboardLayout = () => {
       {/* Sidebar content */}
       <Logo/>
       <li><Link to="/dashboard">Dashboard</Link></li>
-      <li><Link to="/dashboard/users">Users</Link></li>
+      <li><Link to="/dashboard/users">All Users</Link></li>
       <li><Link to="/dashboard/pending-tutors">Pending Tutors</Link></li>
       <li><Link to="/dashboard/active-tutors">Active Tutors</Link></li>
     </ul>
