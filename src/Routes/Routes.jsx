@@ -13,6 +13,8 @@ import SessionDetails from "../Pages/Home/SessionDetails/SessionDetails";
 import Payment from "../Pages/Payment/Payment";
 import BeATutor from "../Pages/Be A Tutor/BeATutor";
 import PendingTutors from "../Pages/PendingTutors/PendingTutors";
+import AllTutors from "../Pages/Dashboard/AllTutors";
+import AddNewSession from "../Pages/AddNewSession/AddNewSession";
 
 export const router = createBrowserRouter([
   {
@@ -42,6 +44,10 @@ export const router = createBrowserRouter([
       {
         path: 'be-a-tutor',
         element: <PrivateRoutes><BeATutor></BeATutor></PrivateRoutes>
+      },
+      {
+        path: 'add-new-session',
+        element: <PrivateRoutes><AddNewSession></AddNewSession></PrivateRoutes>
       }
     ],
   },
@@ -78,6 +84,10 @@ export const router = createBrowserRouter([
       {
         path: "pending-tutors",
         Component: PendingTutors
+      },
+      {
+        path: 'all-tutors',
+        Component: AllTutors
       }
     ],
   },

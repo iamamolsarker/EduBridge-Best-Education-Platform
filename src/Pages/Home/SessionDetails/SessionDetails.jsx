@@ -1,4 +1,4 @@
-import { QueryClient, useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import useAxios from "../../../hooks/useAxios";
 import { useNavigate, useParams } from "react-router";
 import useAuth from "../../../hooks/useAuth";
@@ -9,6 +9,7 @@ const SessionDetails = () => {
   const axiosInstance = useAxios();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
 
   const { data: session, isLoading } = useQuery({
     queryKey: ["studySession", id],
@@ -84,7 +85,7 @@ const SessionDetails = () => {
             icon: "success",
           });
           // Refetch booking info to update UI
-          QueryClient.invalidateQueries(["bookedInfo", id, user.email]);
+          queryClient.invalidateQueries(["bookedInfo", id, user.email]);
         }
       } catch (error) {
         console.log(error);

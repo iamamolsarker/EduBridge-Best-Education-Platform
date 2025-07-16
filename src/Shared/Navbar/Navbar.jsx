@@ -36,6 +36,9 @@ const Navbar = () => {
       <li>
         <NavLink to="/study-sessions">Sessions</NavLink>
       </li>
+      <li>
+        <NavLink to="/add-new-session">Add A Session</NavLink>
+      </li>
     </>
   );
 
