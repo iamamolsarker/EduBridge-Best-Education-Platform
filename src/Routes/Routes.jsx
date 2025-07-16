@@ -11,6 +11,7 @@ import DashboardHome from "../Pages/Dashboard/DashboardHome";
 import StudySession from "../Pages/StudySession/StudySession";
 import SessionDetails from "../Pages/Home/SessionDetails/SessionDetails";
 import Payment from "../Pages/Payment/Payment";
+import BeATutor from "../Pages/Be A Tutor/BeATutor";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +37,10 @@ export const router = createBrowserRouter([
       {
         path:'payment/:id',
         Component: Payment
+      },
+      {
+        path: 'be-a-tutor',
+        element: <PrivateRoutes><BeATutor></BeATutor></PrivateRoutes>
       }
     ],
   },

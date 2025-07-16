@@ -31,7 +31,7 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <NavLink to="/becomeTutor">Become Tutor</NavLink>
+        <NavLink to="/be-a-tutor">Become A Tutor</NavLink>
       </li>
       <li>
         <NavLink to="/study-sessions">Sessions</NavLink>

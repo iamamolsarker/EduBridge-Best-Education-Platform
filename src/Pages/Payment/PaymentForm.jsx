@@ -1,6 +1,6 @@
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import React, { useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../hooks/useAuth";
@@ -13,6 +13,7 @@ const PaymentForm = () => {
   const { id } = useParams();
   const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
+  const navigate = useNavigate()
 
   const { isPending, data: sessionInfo = {} } = useQuery({
     queryKey: ["sessions", id],
@@ -92,6 +93,8 @@ const PaymentForm = () => {
               title: "You Successfully Booked the session!",
               icon: "success",
             });
+
+            navigate(`/study-sessions/${id}`)
           }
         } catch (error) {
           console.log(error);
