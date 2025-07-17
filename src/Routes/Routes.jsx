@@ -20,6 +20,7 @@ import AllSessions from "../Pages/Dashboard/AllSessions";
 import RejectedSessions from "../Pages/Dashboard/RejectedSessions";
 import EditSession from "../Pages/EditSession/EditSession";
 import MySessions from "../Pages/Dashboard/MySessions";
+import MyBookedSessions from "../Pages/Dashboard/MyBookedSessions";
 
 export const router = createBrowserRouter([
   {
@@ -113,6 +114,10 @@ export const router = createBrowserRouter([
       {
         path: 'my-sessions',
         Component: MySessions
+      },
+      {
+        path: 'my-booked-sessions',
+        Component: MyBookedSessions
       }
     ],
   },

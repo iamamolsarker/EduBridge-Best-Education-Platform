@@ -18,6 +18,7 @@ const SessionDetails = () => {
       return res.data;
     },
   });
+  console.log(session);
 
   //check if the registration is closed ongoing or upcoming
 

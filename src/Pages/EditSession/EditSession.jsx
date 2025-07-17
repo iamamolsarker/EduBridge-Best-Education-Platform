@@ -48,7 +48,7 @@ const EditSession = () => {
     },
     onSuccess: () => {
       Swal.fire("Resubmitted!", "Session is now pending review.", "success");
-      navigate("/dashboard/my-rejected-sessions"); // or wherever you want
+      navigate("/dashboard/my-sessions"); // or wherever you want
     },
     onError: () => {
       Swal.fire("Error", "Could not update session.", "error");
