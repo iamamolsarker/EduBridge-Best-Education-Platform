@@ -56,7 +56,12 @@ const Sessions = () => {
             >
               <div className="card-body">
                 <h2 className="card-title">{session.title}</h2>
-                <p>{session.description}</p>
+                <p>
+                  {session.description?.split(" ").length > 15
+                    ? session.description.split(" ").slice(0, 15).join(" ") +
+                      " ..."
+                    : session.description}
+                </p>
                 <p className="text-xs">Tutor: {session.tutor_name}</p>
                 <p className="text-xs">
                   Registration ends: {regEnd.toLocaleDateString()}

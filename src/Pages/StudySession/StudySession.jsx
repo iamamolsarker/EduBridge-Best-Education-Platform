@@ -20,7 +20,8 @@ const StudySession = () => {
   if (isLoading) return <div>Loading study sessions...</div>;
   if (isError) return <div>Error: {error.message}</div>;
   return (
-    <div className="max-w-7xl mx-auto py-14">
+    <div className="max-w-7xl mx-auto py-24">
+      <h2 className="mb-6 text-3xl font-bold text-center">All Session</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {sessions.map((session) => {
           // check registration time
@@ -47,9 +48,15 @@ const StudySession = () => {
 
           return (
             <div key={session._id} className="card bg-base-100 shadow border border-gray-300">
+              
               <div className="card-body">
                 <h2 className="card-title">{session.title}</h2>
-                <p>{session.description}</p>
+                <p>
+                  {session.description?.split(" ").length > 15
+                    ? session.description.split(" ").slice(0, 15).join(" ") +
+                      " ..."
+                    : session.description}
+                </p>
                 <p className="text-xs">Tutor: {session.tutor_name}</p>
                 <p className="text-xs">
                   Registration ends: {regEnd.toLocaleDateString()}

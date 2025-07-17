@@ -16,20 +16,22 @@ const MyBookedSessions = () => {
     queryKey: ["bookedSessions", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axiosSecure.get(`/my-booked-sessions?student_email=${user.email}`);
+      const res = await axiosSecure.get(
+        `/my-booked-sessions?student_email=${user.email}`
+      );
       console.log(res.data);
       return res.data;
-    }
+    },
   });
 
   // Add review mutation
   const addReviewMutation = useMutation({
     mutationFn: async ({ sessionId, text }) => {
       return await axiosSecure.post("/reviews", {
-         sessionId,
+        sessionId,
         text,
         student_name: user.displayName,
-        student_email: user.email
+        student_email: user.email,
       });
     },
     onSuccess: () => {
@@ -39,7 +41,7 @@ const MyBookedSessions = () => {
     },
     onError: () => {
       Swal.fire("Error", "Could not submit review.", "error");
-    }
+    },
   });
 
   if (isLoading) return <p className="text-center">Loading...</p>;
@@ -48,7 +50,9 @@ const MyBookedSessions = () => {
     <div className="p-4 max-w-5xl mx-auto">
       <h2 className="text-2xl font-semibold mb-4">My Booked Sessions</h2>
       {bookedSessions.length === 0 ? (
-        <p className="text-center text-gray-500">You haven't booked any sessions yet.</p>
+        <p className="text-center text-gray-500">
+          You haven't booked any sessions yet.
+        </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="table table-zebra w-full">
@@ -65,7 +69,11 @@ const MyBookedSessions = () => {
                 <tr key={bs._id}>
                   <td>{bs.sessionInfo.title}</td>
                   <td>${bs.sessionInfo.registration_fee}</td>
-                  <td>{new Date(bs.sessionInfo.class_start_date).toLocaleDateString()}</td>
+                  <td>
+                    {new Date(
+                      bs.sessionInfo.class_start_date
+                    ).toLocaleDateString()}
+                  </td>
                   <td>
                     <button
                       className="btn btn-xs btn-info"
@@ -86,19 +94,36 @@ const MyBookedSessions = () => {
         <dialog className="modal modal-open">
           <div className="modal-box max-w-xl">
             <h3 className="font-bold text-lg mb-2">{selectedSession.title}</h3>
-            <p>{selectedSession._id}</p>
             <p>{selectedSession.description}</p>
-            <p><strong>Tutor:</strong> {selectedSession.tutor_name} ({selectedSession.tutor_email})</p>
-            <p><strong>Registration Fee:</strong> ${selectedSession.registration_fee}</p>
-            <p><strong>Class Start:</strong> {new Date(selectedSession.class_start_date).toLocaleDateString()}</p>
-            <p><strong>Duration:</strong> {selectedSession.session_duration}</p>
+            <p>
+              <strong>Tutor:</strong> {selectedSession.tutor_name} (
+              {selectedSession.tutor_email})
+            </p>
+            <p>
+              <strong>Registration Fee:</strong> $
+              {selectedSession.registration_fee}
+            </p>
+            <p>
+              <strong>Class Start:</strong>{" "}
+              {new Date(selectedSession.class_start_date).toLocaleDateString()}
+            </p>
+            <p>
+              <strong>Duration:</strong> {selectedSession.session_duration}
+            </p>
 
             <h4 className="mt-3 font-semibold">Materials:</h4>
             {selectedSession.materials?.length > 0 ? (
               <ul className="list-disc list-inside">
                 {selectedSession.materials.map((link, idx) => (
                   <li key={idx}>
-                    <a href={link} target="_blank" rel="noreferrer" className="link">{link}</a>
+                    <a
+                      href={link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link"
+                    >
+                      {link}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -117,11 +142,17 @@ const MyBookedSessions = () => {
               <button
                 className="btn btn-sm mt-2 btn-success"
                 onClick={() => {
-                    
                   if (reviewText.trim().length < 3) {
-                    return Swal.fire("Error", "Review must be at least 3 characters", "error");
+                    return Swal.fire(
+                      "Error",
+                      "Review must be at least 3 characters",
+                      "error"
+                    );
                   }
-                  addReviewMutation.mutate({ sessionId: selectedSession._id, text: reviewText });
+                  addReviewMutation.mutate({
+                    sessionId: selectedSession._id,
+                    text: reviewText,
+                  });
                   console.log(selectedSession._id);
                 }}
               >
@@ -130,7 +161,12 @@ const MyBookedSessions = () => {
             </div>
 
             <div className="modal-action">
-              <button className="btn btn-sm" onClick={() => setSelectedSession(null)}>Close</button>
+              <button
+                className="btn btn-sm"
+                onClick={() => setSelectedSession(null)}
+              >
+                Close
+              </button>
             </div>
           </div>
         </dialog>
