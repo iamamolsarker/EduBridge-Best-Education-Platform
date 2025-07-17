@@ -46,6 +46,8 @@ const DashboardLayout = () => {
       <li><Link to="/dashboard/users">All Users</Link></li>
       <li><Link to="/dashboard/pending-tutors">Pending Tutors</Link></li>
       <li><Link to="/dashboard/all-tutors">All Tutors</Link></li>
+      <li><Link to="/dashboard/pending-sessions">Pending Sessions</Link></li>
+      <li><Link to="/dashboard/all-sessions">All Sessions</Link></li>
     </ul>
   </div>
 </div>

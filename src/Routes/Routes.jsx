@@ -15,6 +15,8 @@ import BeATutor from "../Pages/Be A Tutor/BeATutor";
 import PendingTutors from "../Pages/PendingTutors/PendingTutors";
 import AllTutors from "../Pages/Dashboard/AllTutors";
 import AddNewSession from "../Pages/AddNewSession/AddNewSession";
+import PendingSessions from "../Pages/PendingSessions/PendingSessions";
+import AllSessions from "../Pages/Dashboard/AllSessions";
 
 export const router = createBrowserRouter([
   {
@@ -88,6 +90,14 @@ export const router = createBrowserRouter([
       {
         path: 'all-tutors',
         Component: AllTutors
+      },
+      {
+        path: 'pending-sessions',
+        Component: PendingSessions
+      },
+      {
+        path: 'all-sessions',
+        Component: AllSessions
       }
     ],
   },
