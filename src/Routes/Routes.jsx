@@ -17,6 +17,8 @@ import AllTutors from "../Pages/Dashboard/AllTutors";
 import AddNewSession from "../Pages/AddNewSession/AddNewSession";
 import PendingSessions from "../Pages/PendingSessions/PendingSessions";
 import AllSessions from "../Pages/Dashboard/AllSessions";
+import RejectedSessions from "../Pages/Dashboard/RejectedSessions";
+import EditSession from "../Pages/EditSession/EditSession";
 
 export const router = createBrowserRouter([
   {
@@ -50,6 +52,10 @@ export const router = createBrowserRouter([
       {
         path: 'add-new-session',
         element: <PrivateRoutes><AddNewSession></AddNewSession></PrivateRoutes>
+      },
+      {
+        path: 'edit-session/:id',
+        element:<PrivateRoutes><EditSession></EditSession></PrivateRoutes>
       }
     ],
   },
@@ -98,6 +104,10 @@ export const router = createBrowserRouter([
       {
         path: 'all-sessions',
         Component: AllSessions
+      },
+      {
+        path: 'my-rejected-sessions',
+        Component: RejectedSessions
       }
     ],
   },
