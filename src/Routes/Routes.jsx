@@ -21,6 +21,8 @@ import RejectedSessions from "../Pages/Dashboard/RejectedSessions";
 import EditSession from "../Pages/EditSession/EditSession";
 import MySessions from "../Pages/Dashboard/MySessions";
 import MyBookedSessions from "../Pages/Dashboard/MyBookedSessions";
+import CreateNote from "../Pages/Dashboard/CreateNote";
+import MyNotes from "../Pages/Dashboard/MyNotes";
 
 export const router = createBrowserRouter([
   {
@@ -118,6 +120,14 @@ export const router = createBrowserRouter([
       {
         path: 'my-booked-sessions',
         Component: MyBookedSessions
+      },
+      {
+        path: 'create-a-note',
+        Component: CreateNote
+      },
+      {
+        path: 'my-notes',
+        Component: MyNotes
       }
     ],
   },

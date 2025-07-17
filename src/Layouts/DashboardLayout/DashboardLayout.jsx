@@ -51,6 +51,8 @@ const DashboardLayout = () => {
       <li><Link to="/dashboard/my-rejected-sessions">My Rejected Sessions (Tutor)</Link></li>
       <li><Link to="/dashboard/my-sessions">My Sessions (Tutor)</Link></li>
       <li><Link to="/dashboard/my-booked-sessions">My Booked Sessions (Student)</Link></li>
+      <li><Link to="/dashboard/create-a-note">Create Note (Student)</Link></li>
+      <li><Link to="/dashboard/my-notes">My Notes (Student)</Link></li>
     </ul>
   </div>
 </div>
