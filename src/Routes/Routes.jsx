@@ -19,6 +19,7 @@ import PendingSessions from "../Pages/PendingSessions/PendingSessions";
 import AllSessions from "../Pages/Dashboard/AllSessions";
 import RejectedSessions from "../Pages/Dashboard/RejectedSessions";
 import EditSession from "../Pages/EditSession/EditSession";
+import MySessions from "../Pages/Dashboard/MySessions";
 
 export const router = createBrowserRouter([
   {
@@ -108,6 +109,10 @@ export const router = createBrowserRouter([
       {
         path: 'my-rejected-sessions',
         Component: RejectedSessions
+      },
+      {
+        path: 'my-sessions',
+        Component: MySessions
       }
     ],
   },

@@ -42,13 +42,14 @@ const DashboardLayout = () => {
     <ul className="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
       {/* Sidebar content */}
       <Logo/>
-      <li><Link to="/dashboard">Dashboard</Link></li>
-      <li><Link to="/dashboard/users">All Users</Link></li>
-      <li><Link to="/dashboard/pending-tutors">Pending Tutors</Link></li>
-      <li><Link to="/dashboard/all-tutors">All Tutors</Link></li>
-      <li><Link to="/dashboard/pending-sessions">Pending Sessions</Link></li>
-      <li><Link to="/dashboard/all-sessions">All Sessions</Link></li>
-      <li><Link to="/dashboard/my-rejected-sessions">My Rejected Sessions</Link></li>
+      <li><Link to="/dashboard">Dashboard (All user)</Link></li>
+      <li><Link to="/dashboard/users">All Users(Admin)</Link></li>
+      <li><Link to="/dashboard/pending-tutors">Pending Tutors (Admin)</Link></li>
+      <li><Link to="/dashboard/all-tutors">All Tutors(Admin)</Link></li>
+      <li><Link to="/dashboard/pending-sessions">Pending Sessions(Admin)</Link></li>
+      <li><Link to="/dashboard/all-sessions">All Sessions(Admin)</Link></li>
+      <li><Link to="/dashboard/my-rejected-sessions">My Rejected Sessions (Tutor)</Link></li>
+      <li><Link to="/dashboard/my-sessions">My Sessions (Tutor)</Link></li>
     </ul>
   </div>
 </div>
