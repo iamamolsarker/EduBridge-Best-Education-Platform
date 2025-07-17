@@ -88,7 +88,7 @@ const MySessions = () => {
   if (isLoading) return <p className="text-center">Loading...</p>;
 
   return (
-    <div className="p-4 max-w-4xl mx-auto">
+    <div className="p-4 max-w-5xl mx-auto">
       <h2 className="text-2xl font-semibold mb-4">My Sessions</h2>
       <div className="overflow-x-auto">
         <table className="table table-zebra w-full">

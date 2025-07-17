@@ -6,9 +6,10 @@ import Swal from "sweetalert2";
 const AllSessions = () => {
   const axiosSecure = useAxiosSecure();
   const queryClient = useQueryClient();
-  const [selectedSession, setSelectedSession] = useState(null);
+  const [selectedSession, setSelectedSession] = useState(null); // for view details
+  const [selectedMaterialsSessionId, setSelectedMaterialsSessionId] = useState(null); // for view materials
 
-  // Fetch approved sessions
+  // Fetch all approved sessions
   const { data: sessions = [], isLoading } = useQuery({
     queryKey: ["approvedSessions"],
     queryFn: async () => {
@@ -17,11 +18,19 @@ const AllSessions = () => {
     },
   });
 
-  // Mutation to delete session
-  const deleteSessionMutation = useMutation({
-    mutationFn: async (id) => {
-      return await axiosSecure.delete(`/study-sessions/${id}`);
+  // Fetch single session details (for materials)
+  const { data: materialsSession, refetch: refetchMaterialsSession } = useQuery({
+    queryKey: ["materialsSession", selectedMaterialsSessionId],
+    enabled: !!selectedMaterialsSessionId,
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/study-sessions/${selectedMaterialsSessionId}`);
+      return res.data;
     },
+  });
+
+  // Mutation to delete a session
+  const deleteSessionMutation = useMutation({
+    mutationFn: async (id) => await axiosSecure.delete(`/study-sessions/${id}`),
     onSuccess: () => {
       Swal.fire("Deleted!", "Session has been deleted.", "success");
       queryClient.invalidateQueries(["approvedSessions"]);
@@ -31,7 +40,22 @@ const AllSessions = () => {
     },
   });
 
-  const handleDelete = (id) => {
+  // Mutation to remove a single material
+  const removeMaterialMutation = useMutation({
+    mutationFn: async ({ id, link }) =>
+      await axiosSecure.patch(`/study-sessions/${id}/remove-material`, { link }),
+    onSuccess: () => {
+      refetchMaterialsSession(); // refetch materials list
+      queryClient.invalidateQueries(["approvedSessions"]); // optional, if needed
+      Swal.fire("Deleted!", "Material removed.", "success");
+    },
+    onError: () => {
+      Swal.fire("Error", "Could not remove material.", "error");
+    },
+  });
+
+  // Confirm & delete session
+  const handleDeleteSession = (id) => {
     Swal.fire({
       title: "Are you sure?",
       text: "This will permanently delete the session.",
@@ -84,8 +108,14 @@ const AllSessions = () => {
                       View
                     </button>
                     <button
+                      className="btn btn-xs btn-primary"
+                      onClick={() => setSelectedMaterialsSessionId(session._id)}
+                    >
+                      View Materials
+                    </button>
+                    <button
                       className="btn btn-xs btn-error"
-                      onClick={() => handleDelete(session._id)}
+                      onClick={() => handleDeleteSession(session._id)}
                     >
                       Delete
                     </button>
@@ -97,9 +127,9 @@ const AllSessions = () => {
         </div>
       )}
 
-      {/* Modal */}
+      {/* View Details Modal */}
       {selectedSession && (
-        <dialog id="view_modal" className="modal modal-open">
+        <dialog className="modal modal-open">
           <div className="modal-box max-w-xl">
             <h3 className="font-bold text-lg mb-4">Session Details</h3>
             <p><strong>Title:</strong> {selectedSession.title}</p>
@@ -111,6 +141,40 @@ const AllSessions = () => {
             <p><strong>Fee:</strong> ${selectedSession.registration_fee}</p>
             <div className="modal-action">
               <button className="btn btn-sm" onClick={() => setSelectedSession(null)}>Close</button>
+            </div>
+          </div>
+        </dialog>
+      )}
+
+      {/* View Materials Modal */}
+      {selectedMaterialsSessionId && materialsSession && (
+        <dialog className="modal modal-open">
+          <div className="modal-box max-w-xl">
+            <h3 className="font-bold text-lg mb-4">Session Materials</h3>
+            {materialsSession.materials?.length > 0 ? (
+              <ul className="list-disc list-inside">
+                {materialsSession.materials.map((link, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <a href={link} target="_blank" rel="noreferrer" className="link">{link}</a>
+                    <button
+                      className="btn btn-xs btn-error"
+                      onClick={() =>
+                        removeMaterialMutation.mutate({
+                          id: materialsSession._id,
+                          link
+                        })
+                      }
+                    >
+                      Delete
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No materials uploaded.</p>
+            )}
+            <div className="modal-action">
+              <button className="btn btn-sm" onClick={() => setSelectedMaterialsSessionId(null)}>Close</button>
             </div>
           </div>
         </dialog>
