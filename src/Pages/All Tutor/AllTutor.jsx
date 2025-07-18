@@ -1,6 +1,7 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxios from "../../hooks/useAxios";
+import Loading from "../../Component/Loading/Loading";
 
 const AllTutor = () => {
   const axiosIntance = useAxios();
@@ -18,7 +19,7 @@ const AllTutor = () => {
     },
   });
 
-  if (isLoading) return <p className="text-center mt-4">Loading tutors...</p>;
+  if (isLoading) return <Loading></Loading>;
   if (isError)
     return <p className="text-center text-red-500">Failed to load tutors.</p>;
 

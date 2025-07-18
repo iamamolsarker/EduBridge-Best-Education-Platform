@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const PendingTutors = () => {
   const axiosSecure = useAxiosSecure();
@@ -47,7 +48,7 @@ const PendingTutors = () => {
     },
   });
 
-  if (isLoading) return <p>Loading pending applications...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="overflow-x-auto max-w-5xl mx-auto my-10">

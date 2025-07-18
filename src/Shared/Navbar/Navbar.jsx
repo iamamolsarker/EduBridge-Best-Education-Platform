@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../Logo/Logo";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { user, logOut } = useAuth() || {}; 
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +21,8 @@ const Navbar = () => {
     logOut()
       .then(() => {
         Swal.fire("Success", "Note created successfully!", "success");
+        navigate('/login')
+
       })
       .catch((error) => {
         console.log(error);

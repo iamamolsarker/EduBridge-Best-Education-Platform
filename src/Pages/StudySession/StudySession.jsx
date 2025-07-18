@@ -2,6 +2,7 @@ import React from "react";
 import useAxios from "../../hooks/useAxios";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
+import Loading from "../../Component/Loading/Loading";
 
 const StudySession = () => {
   const axiosSecure = useAxios();
@@ -17,7 +18,7 @@ const StudySession = () => {
       return res.data;
     },
   });
-  if (isLoading) return <div>Loading study sessions...</div>;
+  if (isLoading) return <Loading></Loading>;
   if (isError) return <div>Error: {error.message}</div>;
   return (
     <div className="max-w-7xl mx-auto py-24">

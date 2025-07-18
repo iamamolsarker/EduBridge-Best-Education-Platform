@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const BeATutor = () => {
   const { user } = useAuth();
@@ -112,7 +113,7 @@ const BeATutor = () => {
   };
 
   if (loadingApplication) {
-    return <p>Loading Application ....</p>;
+    return <Loading></Loading>;
   }
 
   return (

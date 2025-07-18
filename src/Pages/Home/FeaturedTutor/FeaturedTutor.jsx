@@ -2,6 +2,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxios from "../../../hooks/useAxios";
 import { Link } from "react-router";
+import Loading from "../../../Component/Loading/Loading";
 
 const FeaturedTutor = () => {
   const axiosSecure = useAxios();
@@ -19,7 +20,7 @@ const FeaturedTutor = () => {
     },
   });
 
-  if (isLoading) return <div className="text-center">Loading tutors...</div>;
+  if (isLoading) return <Loading></Loading>;
   if (isError)
     return (
       <div className="text-center text-red-500">Error: {error.message}</div>

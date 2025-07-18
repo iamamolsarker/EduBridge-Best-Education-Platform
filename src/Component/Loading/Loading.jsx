@@ -1,11 +1,9 @@
 import React from 'react';
-import loadingAnimation from "../assets/animation/loading.json"
-import Lottie from 'lottie-react';
 
 const Loading = () => {
     return (
-        <div className='max-w-1/4 mx-auto min-h-[200px]'>
-            <Lottie animationData={loadingAnimation} loop={true} />
+        <div className='max-w-1/4 mx-auto mt-24 min-h-[200px]'>
+            <span className="loading loading-spinner text-primary"></span>
         </div>
     );
 };

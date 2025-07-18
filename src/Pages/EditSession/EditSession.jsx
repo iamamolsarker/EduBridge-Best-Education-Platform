@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useNavigate, useParams } from "react-router";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const EditSession = () => {
   const axiosSecure = useAxiosSecure();
@@ -59,7 +60,7 @@ const EditSession = () => {
     await mutateAsync(data);
   };
 
-  if (isLoading) return <p className="text-center">Loading session data...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="max-w-2xl mx-auto p-6 bg-white shadow rounded my-10">

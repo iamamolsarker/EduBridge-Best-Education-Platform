@@ -5,6 +5,7 @@ import useAuth from "../../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { useState } from "react";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import Loading from "../../../Component/Loading/Loading";
 
 const SessionDetails = () => {
   const { id } = useParams();
@@ -101,7 +102,7 @@ const SessionDetails = () => {
     },
   });
 
-  if (loadingUsers || isLoading || bookingLoading) return <div>Loading...</div>;
+  if (loadingUsers || isLoading || bookingLoading) return <Loading></Loading>;
 
   const handleBookSession = async () => {
     if (session.registration_fee === 0) {

@@ -4,6 +4,7 @@ import Logo from "../../Shared/Logo/Logo";
 import useUserRole from "../../hooks/useUserRole";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const DashboardLayout = () => {
   const { logOut } = useAuth();
@@ -19,7 +20,7 @@ const DashboardLayout = () => {
       });
   };
   if (roleLoading) {
-    return <p>Loading user role...</p>;
+    return <Loading/>;
   }
   return (
     <div className="drawer lg:drawer-open">

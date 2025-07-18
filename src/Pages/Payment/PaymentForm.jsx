@@ -5,6 +5,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const PaymentForm = () => {
   const stripe = useStripe();
@@ -23,7 +24,7 @@ const PaymentForm = () => {
     },
   });
   if (isPending) {
-    return <div>Loading study sessions...</div>;
+    return <Loading></Loading>;
   }
 
   const amount = sessionInfo.registration_fee;

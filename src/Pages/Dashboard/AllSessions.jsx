@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading/Loading";
 
 const AllSessions = () => {
   const axiosSecure = useAxiosSecure();
@@ -69,7 +70,7 @@ const AllSessions = () => {
     });
   };
 
-  if (isLoading) return <p className="text-center my-10">Loading sessions...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="p-4 max-w-6xl mx-auto">

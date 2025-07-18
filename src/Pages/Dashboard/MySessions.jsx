@@ -4,6 +4,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
+import Loading from "../../Component/Loading/Loading";
 
 const MySessions = () => {
   const axiosSecure = useAxiosSecure();
@@ -96,7 +97,7 @@ const MySessions = () => {
     addMaterialsMutation.mutate({ id: uploadSessionId, links: linksToSend });
   };
 
-  if (isLoading) return <p className="text-center">Loading...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="p-4 max-w-5xl mx-auto">

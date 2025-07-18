@@ -4,6 +4,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router";
+import Loading from "../../Component/Loading/Loading";
 
 const RejectedSessions = () => {
   const axiosSecure = useAxiosSecure();
@@ -45,7 +46,7 @@ const RejectedSessions = () => {
     });
   };
 
-  if (isLoading) return <p className="text-center my-10">Loading...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="max-w-5xl mx-auto p-4">

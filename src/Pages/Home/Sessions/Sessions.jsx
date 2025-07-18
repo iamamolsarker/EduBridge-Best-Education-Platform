@@ -2,6 +2,7 @@ import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxios from "../../../hooks/useAxios";
 import { Link } from "react-router";
+import Loading from "../../../Component/Loading/Loading";
 
 const Sessions = () => {
   const axiosSecure = useAxios();
@@ -19,7 +20,7 @@ const Sessions = () => {
     },
   });
 
-  if (isLoading) return <div>Loading study sessions...</div>;
+  if (isLoading) return <Loading></Loading>;
   if (isError) return <div>Error: {error.message}</div>;
 
   return (

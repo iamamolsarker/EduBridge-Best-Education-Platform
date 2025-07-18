@@ -3,6 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import useAuth from "../../hooks/useAuth";
+import Loading from "../../Component/Loading/Loading";
 
 const MyBookedSessions = () => {
   const axiosSecure = useAxiosSecure();
@@ -44,7 +45,7 @@ const MyBookedSessions = () => {
     },
   });
 
-  if (isLoading) return <p className="text-center">Loading...</p>;
+  if (isLoading) return <Loading></Loading>;
 
   return (
     <div className="p-4 max-w-5xl mx-auto">

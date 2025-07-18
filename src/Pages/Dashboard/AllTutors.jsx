@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
+import Loading from "../../Component/Loading/Loading";
 
 const AllTutors = () => {
   const axiosSecure = useAxiosSecure();
@@ -20,7 +21,7 @@ const AllTutors = () => {
       <h2 className="text-2xl font-semibold mb-4">All Approved Tutors</h2>
 
       {isLoading ? (
-        <p className="text-center">Loading...</p>
+        <Loading></Loading>
       ) : tutors.length === 0 ? (
         <p className="text-center">No tutors found</p>
       ) : (
