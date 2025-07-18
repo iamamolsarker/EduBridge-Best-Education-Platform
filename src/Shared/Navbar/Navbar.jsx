@@ -64,16 +64,16 @@ const Navbar = () => {
             <div className="dropdown dropdown-end">
               <label tabIndex={0} className="">
                 {user?.photoURL ? (
-                  <div className="w-10 rounded-full">
+                  <div className="w-10 rounded-full" title={user.displayName}>
                     <img
                       src={user?.photoURL}
                       alt={user.displayName || "User"}
-                      title={user.displayName}
+                      
                       className="w-10 h-10 object-cover rounded-full border border-white"
                     />
                   </div>
                 ) : (
-                  <div className="w-10 h-10 rounded-full bg-violet-500 text-white flex items-center justify-center text-sm font-semibold uppercase">
+                  <div title={user.displayName} className="w-10 h-10 rounded-full bg-violet-500 text-white flex items-center justify-center text-sm font-semibold uppercase">
                     {user.displayName?.charAt(0) ||
                       user.email?.charAt(0) ||
                       "U"}
