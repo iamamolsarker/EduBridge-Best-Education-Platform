@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import GoogleButton from "../../../Shared/GoogleLoginButton/GoogleButton";
 import useAuth from "../../../hooks/useAuth";
@@ -17,6 +17,8 @@ const Register = () => {
   const { createUserWithEmail, updateUser } = useAuth();
   const [profilePic, setProfilePic] = useState("");
   const axiosInstance = useAxios();
+
+  const navigate = useNavigate()
 
   const onSubmit = async (data) => {
     console.log(data);
@@ -41,6 +43,7 @@ const Register = () => {
             icon: "success",
             confirmButtonText: "OK",
           });
+          navigate('/login')
         }
 
         //update profile in firebase

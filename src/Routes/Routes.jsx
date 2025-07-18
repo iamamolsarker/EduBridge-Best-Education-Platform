@@ -27,6 +27,7 @@ import AllTutor from "../Pages/All Tutor/AllTutor";
 import ForbiddenAccess from "../Component/Forbidden/ForbiddenAccess";
 import AdminRoute from "./AdminRoute";
 import TutorRoute from "./TutorRoute";
+import StudentRoute from "./StudentRoute";
 
 export const router = createBrowserRouter([
   {
@@ -131,15 +132,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'my-booked-sessions',
-        Component: MyBookedSessions
+        element: <StudentRoute><MyBookedSessions></MyBookedSessions></StudentRoute>
       },
       {
         path: 'create-a-note',
-        Component: CreateNote
+        element:<StudentRoute><CreateNote></CreateNote></StudentRoute>
       },
       {
         path: 'my-notes',
-        Component: MyNotes
+        element:<StudentRoute><MyNotes></MyNotes></StudentRoute>
       }
     ],
   },

@@ -61,7 +61,7 @@ const SessionDetails = () => {
     queryKey: ["userInfo", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axiosInstance.get(`/users/${user.email}`);
+      const res = await axiosSecure.get(`/users/${user.email}`);
       console.log(res.data);
       return res.data;
     },

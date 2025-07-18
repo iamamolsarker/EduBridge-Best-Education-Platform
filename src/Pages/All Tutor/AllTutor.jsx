@@ -43,7 +43,7 @@ const AllTutor = () => {
               <p className="text-gray-500 text-xs mt-2">Expertise: {tutor.expertise} </p>
               <div className="flex justify-between">
                 <p className="text-gray-700 text-xs mt-2 font-semibold"> {tutor.address} </p>
-                <p className="text-gray-700 text-xs mt-2 font-semibold"> {tutor.phone} </p>
+                <p className="text-gray-700 text-xs mt-2 font-semibold"> {tutor.phone}</p>
               </div>
             </div>
           </div>
