@@ -26,6 +26,7 @@ import MyNotes from "../Pages/Dashboard/MyNotes";
 import AllTutor from "../Pages/All Tutor/AllTutor";
 import ForbiddenAccess from "../Component/Forbidden/ForbiddenAccess";
 import AdminRoute from "./AdminRoute";
+import TutorRoute from "./TutorRoute";
 
 export const router = createBrowserRouter([
   {
@@ -118,15 +119,15 @@ export const router = createBrowserRouter([
       },
       {
         path: 'my-rejected-sessions',
-        Component: RejectedSessions
+        element: <TutorRoute><RejectedSessions></RejectedSessions></TutorRoute>
       },
       {
         path: 'add-new-session',
-        Component: AddNewSession
+        element: <TutorRoute><AddNewSession></AddNewSession></TutorRoute>
       },
       {
         path: 'my-sessions',
-        Component: MySessions
+        element: <TutorRoute><MySessions></MySessions></TutorRoute>
       },
       {
         path: 'my-booked-sessions',
