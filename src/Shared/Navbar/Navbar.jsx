@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Logo from "../Logo/Logo";
 import { Link, NavLink } from "react-router";
 import useAuth from "../../hooks/useAuth";
+import Swal from "sweetalert2";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -18,7 +19,7 @@ const Navbar = () => {
   const handleLogOut = () => {
     logOut()
       .then(() => {
-        console.log("loggedout success");
+        Swal.fire("Success", "Note created successfully!", "success");
       })
       .catch((error) => {
         console.log(error);
@@ -31,13 +32,13 @@ const Navbar = () => {
         <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <NavLink to="/be-a-tutor">Become A Tutor</NavLink>
-      </li>
-      <li>
         <NavLink to="/study-sessions">Sessions</NavLink>
       </li>
       <li>
-        <NavLink to="/add-new-session">Add A Session</NavLink>
+        <NavLink to="/all-tutor">All Tutor</NavLink>
+      </li>
+      <li>
+        <NavLink to="/be-a-tutor">Become A Tutor</NavLink>
       </li>
     </>
   );
@@ -82,13 +83,10 @@ const Navbar = () => {
               </label>
               <ul
                 tabIndex={0}
-                className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52"
+                className="mt-3 z-[1] p-2 shadow menu menu-sm dropdown-content bg-base-100 rounded-box w-52 text-base"
               >
                 <li>
                   <Link to="/dashboard">Dashboard</Link>
-                </li>
-                <li>
-                  <Link to="/profile">Profile</Link>
                 </li>
                 <li>
                   <button onClick={handleLogOut}>Logout</button>

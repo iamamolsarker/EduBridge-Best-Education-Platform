@@ -1,11 +1,10 @@
 import React, { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import Swal from "sweetalert2";
 
 const Users = () => {
   const axiosSecure = useAxiosSecure();
-  const queryClient = useQueryClient();
   const [search, setSearch] = useState("");         // search input state
   const [selectedUser, setSelectedUser] = useState(null); // selected user for modal
 
@@ -17,39 +16,6 @@ const Users = () => {
       return res.data;
     },
   });
-
-  // Mutation to update user role
-  const updateRoleMutation = useMutation({
-    mutationFn: async ({ id, newRole }) => {
-      const res = await axiosSecure.patch(`/users/${id}`, { role: newRole });
-      return res.data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries(["users"]);
-      Swal.fire("Success", "User role updated", "success");
-    },
-    onError: () => {
-      Swal.fire("Error", "Could not update role", "error");
-    },
-  });
-
-  const handleUpdateRole = (id) => {
-    Swal.fire({
-      title: "Update Role",
-      input: "select",
-      inputOptions: {
-        student: "student",
-        tutor: "tutor",
-        admin: "admin",
-      },
-      inputPlaceholder: "Select new role",
-      showCancelButton: true,
-    }).then((result) => {
-      if (result.isConfirmed && result.value) {
-        updateRoleMutation.mutate({ id, newRole: result.value });
-      }
-    });
-  };
 
   return (
     <div className="p-4 max-w-4xl mx-auto">
@@ -95,12 +61,6 @@ const Users = () => {
                       onClick={() => setSelectedUser(user)}
                     >
                       View
-                    </button>
-                    <button
-                      className="btn btn-xs btn-success"
-                      onClick={() => handleUpdateRole(user._id)}
-                    >
-                      Update Role
                     </button>
                   </td>
                 </tr>

@@ -23,7 +23,7 @@ const Sessions = () => {
   if (isError) return <div>Error: {error.message}</div>;
 
   return (
-    <div className="max-w-7xl mx-auto py-14">
+    <div className="max-w-7xl mx-auto px-4 py-14">
       <h2 className="my-6 text-3xl font-bold text-center">Featured Session</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {sessions.map((session) => {
@@ -68,26 +68,28 @@ const Sessions = () => {
                 </p>
 
                 {/* show ongoing/closed badge */}
-                <div className="mt-2">
-                  {registrationStatus === "ongoing" && (
-                    <span className="badge badge-success">Ongoing</span>
-                  )}
-                  {registrationStatus === "upcoming" && (
-                    <span className="badge badge-warning">Upcoming</span>
-                  )}
-                  {registrationStatus === "closed" && (
-                    <span className="badge badge-error">Closed</span>
+                <div className="flex justify-between my-6">
+                  <div>
+                    {registrationStatus === "ongoing" && (
+                      <span className="badge badge-success">Ongoing</span>
+                    )}
+                    {registrationStatus === "upcoming" && (
+                      <span className="badge badge-warning">Upcoming</span>
+                    )}
+                    {registrationStatus === "closed" && (
+                      <span className="badge badge-error">Closed</span>
+                    )}
+                  </div>
+
+                  {/* optional: registration fee */}
+                  {session.registration_fee > 0 ? (
+                    <span className="badge badge-outline">
+                      Price: ${session.registration_fee}
+                    </span>
+                  ) : (
+                    <span className="badge badge-outline">Free</span>
                   )}
                 </div>
-
-                {/* optional: registration fee */}
-                {session.registration_fee > 0 ? (
-                  <span className="badge badge-outline mt-2">
-                    Paid: ${session.registration_fee}
-                  </span>
-                ) : (
-                  <span className="badge badge-outline mt-2">Free</span>
-                )}
 
                 <div className="card-actions justify-end">
                   <Link
@@ -101,6 +103,14 @@ const Sessions = () => {
             </div>
           );
         })}
+      </div>
+      <div className="text-center">
+        <Link
+          className="inline-block mt-7 py-2 px-6 bg-gradient-to-bl from-violet-500 to-fuchsia-500 text-white text-center font-bold"
+          to="/study-sessions"
+        >
+          All Session
+        </Link>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ const Banner = () => {
       }}
     >
       <div className=" min-h-screen max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:justify-between p-5">
-        <div className="flex flex-col gap-5 items-start pt-14 md:pt-0">
+        <div className="flex flex-col gap-5 items-start pt-14">
           <h1 className="text-4xl lg:text-6xl font-bold">
             Study Smarter with EduBridge
           </h1>

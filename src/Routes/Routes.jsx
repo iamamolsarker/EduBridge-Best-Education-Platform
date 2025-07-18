@@ -23,6 +23,7 @@ import MySessions from "../Pages/Dashboard/MySessions";
 import MyBookedSessions from "../Pages/Dashboard/MyBookedSessions";
 import CreateNote from "../Pages/Dashboard/CreateNote";
 import MyNotes from "../Pages/Dashboard/MyNotes";
+import AllTutor from "../Pages/All Tutor/AllTutor";
 
 export const router = createBrowserRouter([
   {
@@ -54,12 +55,12 @@ export const router = createBrowserRouter([
         element: <PrivateRoutes><BeATutor></BeATutor></PrivateRoutes>
       },
       {
-        path: 'add-new-session',
-        element: <PrivateRoutes><AddNewSession></AddNewSession></PrivateRoutes>
-      },
-      {
         path: 'edit-session/:id',
         element:<PrivateRoutes><EditSession></EditSession></PrivateRoutes>
+      },
+      {
+        path: 'all-tutor',
+        Component: AllTutor
       }
     ],
   },
@@ -112,6 +113,10 @@ export const router = createBrowserRouter([
       {
         path: 'my-rejected-sessions',
         Component: RejectedSessions
+      },
+      {
+        path: 'add-new-session',
+        Component: AddNewSession
       },
       {
         path: 'my-sessions',
