@@ -3,11 +3,7 @@
 Welcome to **EduBridge**, a modern platform that seamlessly connects **students**, **tutors**, and **administrators** to simplify study session scheduling, resource sharing, and user management — all in one collaborative space.
 
 ## 🌐 Live Website
-🔗 [https://edubridge.vercel.app](https://edubridge.vercel.app)
-
-## 🛡 Admin Access
-- **Username / Email:** admin@egmail.com  
-- **Password:** 123456
+🔗 [https://edubridge-97121.web.app/](https://edubridge-97121.web.app/)
 
 ---
 
