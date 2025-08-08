@@ -6,8 +6,8 @@ Welcome to **EduBridge**, a modern platform that seamlessly connects **students*
 🔗 [https://edubridge.vercel.app](https://edubridge.vercel.app)
 
 ## 🛡 Admin Access
-- **Username / Email:** admin@edubridge.com  
-- **Password:** Admin@123
+- **Username / Email:** admin@egmail.com  
+- **Password:** 123456
 
 ---
 

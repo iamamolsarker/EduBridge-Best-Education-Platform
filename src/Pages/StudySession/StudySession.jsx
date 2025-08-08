@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import Loading from "../../Component/Loading/Loading";
 
 const StudySession = () => {
-  const axiosSecure = useAxios();
+  const axiosInstance = useAxios();
   const {
     data: sessions = [],
     isLoading,
@@ -14,10 +14,19 @@ const StudySession = () => {
   } = useQuery({
     queryKey: ["allStudySessions"],
     queryFn: async () => {
-      const res = await axiosSecure.get("/study-sessions/all");
+      const res = await axiosInstance.get("/study-sessions/all");
       return res.data;
     },
   });
+ const {data: count} = useQuery({
+  queryKey: ['sessionCount'],
+  queryFn: async () => {
+    const res = await axiosInstance.get("/session-count");
+    console.log(res.data);
+    return res.data
+  }
+ })
+
   if (isLoading) return <Loading></Loading>;
   if (isError) return <div>Error: {error.message}</div>;
   return (
